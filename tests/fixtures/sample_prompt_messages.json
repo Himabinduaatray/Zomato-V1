@@ -1,0 +1,48 @@
+{
+  "preferences": {
+    "location": "Bangalore",
+    "budget": "medium",
+    "cuisine": "Italian",
+    "min_rating": 4.0,
+    "additional_preferences": "family-friendly",
+    "limit": 3
+  },
+  "candidates": [
+    {
+      "id": "r_a",
+      "name": "Alpha Italian",
+      "location": "Indiranagar",
+      "city": "Bangalore",
+      "cuisines": ["Italian", "Cafe"],
+      "cost_for_two": 800.0,
+      "budget_band": "medium",
+      "rating": 4.5,
+      "votes": 200,
+      "attributes": ["Casual Dining"]
+    },
+    {
+      "id": "r_b",
+      "name": "Beta Italian",
+      "location": "Indiranagar",
+      "city": "Bangalore",
+      "cuisines": ["Italian"],
+      "cost_for_two": 700.0,
+      "budget_band": "medium",
+      "rating": 4.0,
+      "votes": 50,
+      "attributes": []
+    },
+    {
+      "id": "r_g",
+      "name": "Gamma Trattoria",
+      "location": "Koramangala",
+      "city": "Bangalore",
+      "cuisines": ["Italian", "Pizza"],
+      "cost_for_two": 950.0,
+      "budget_band": "medium",
+      "rating": 4.2,
+      "votes": 120,
+      "attributes": ["family-friendly"]
+    }
+  ]
+}

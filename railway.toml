@@ -1,0 +1,12 @@
+# Railway deploy config for the FastAPI backend (repo root).
+# Frontend is deployed separately on Vercel from /frontend.
+# Docs: docs/deployment-plan.md
+
+[build]
+builder = "nixpacks"
+buildCommand = "pip install -r requirements-prod.txt"
+
+[deploy]
+startCommand = "uvicorn src.main:app --host 0.0.0.0 --port $PORT"
+healthcheckPath = "/health"
+restartPolicyType = "on_failure"

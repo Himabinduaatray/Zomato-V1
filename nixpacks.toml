@@ -1,0 +1,7 @@
+# Force Python-only builds on Railway (ignore frontend/ Node tree).
+# Docs: docs/deployment-plan.md
+
+providers = ["python"]
+
+[phases.install]
+cmds = ["pip install -r requirements-prod.txt"]
