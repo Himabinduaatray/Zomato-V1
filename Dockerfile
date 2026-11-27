@@ -22,7 +22,5 @@ COPY src ./src
 COPY data/processed/restaurants.parquet ./data/processed/restaurants.parquet
 COPY pyproject.toml .
 
-EXPOSE 8000
-
-# Railway injects PORT at runtime.
-CMD ["sh", "-c", "python -m uvicorn src.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
+# Railway sets PORT; default 8000 for local docker runs.
+CMD ["sh", "-c", "echo Starting on PORT=${PORT:-8000} && exec python -m uvicorn src.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
