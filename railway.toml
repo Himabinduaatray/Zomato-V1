@@ -3,10 +3,10 @@
 # Docs: docs/deployment-plan.md
 
 [build]
-builder = "nixpacks"
-buildCommand = "pip install -r requirements-prod.txt"
+builder = "NIXPACKS"
 
 [deploy]
 startCommand = "uvicorn src.main:app --host 0.0.0.0 --port $PORT"
 healthcheckPath = "/health"
-restartPolicyType = "on_failure"
+healthcheckTimeout = 120
+restartPolicyType = "ON_FAILURE"

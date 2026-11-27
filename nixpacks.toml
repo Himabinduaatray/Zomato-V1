@@ -1,7 +1,7 @@
-# Force Python-only builds on Railway (ignore frontend/ Node tree).
+# Python-only Railway build (ignore frontend/ Node).
 # Docs: docs/deployment-plan.md
 
 providers = ["python"]
 
-[phases.install]
-cmds = ["pip install -r requirements-prod.txt"]
+[variables]
+NIXPACKS_PYTHON_VERSION = "3.11"

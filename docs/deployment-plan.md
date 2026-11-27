@@ -159,10 +159,10 @@ Suggested:
 
 | Setting | Value |
 |---|---|
-| **Install** | `pip install -r requirements-prod.txt` (via `railway.toml` / `nixpacks.toml`) |
-| **Start** | `uvicorn src.main:app --host 0.0.0.0 --port $PORT` |
+| **Install** | Nixpacks auto: `pip install -r requirements.txt` |
+| **Start** | `uvicorn src.main:app --host 0.0.0.0 --port $PORT` (from `railway.toml`) |
 
-Configured in root [`railway.toml`](../railway.toml). Local/dev still uses `requirements.txt` (includes Streamlit + pytest).
+Configured in root [`railway.toml`](../railway.toml). Python pin: `runtime.txt` / `.python-version` → `3.11`.
 
 If using Option B (ingest on boot) instead of committed parquet:
 
