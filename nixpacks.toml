@@ -1,7 +1,14 @@
-# Python-only Railway build (ignore frontend/ Node).
+# Python-only Railway build — install lean prod deps (no Streamlit).
 # Docs: docs/deployment-plan.md
 
 providers = ["python"]
 
 [variables]
 NIXPACKS_PYTHON_VERSION = "3.11"
+# Skip auto requirements.txt / pyproject install; we install requirements-prod.txt below.
+NIXPACKS_PYTHON_PACKAGE_MANAGER = "skip"
+
+[phases.install]
+cmds = [
+  "python -m venv --copies /opt/venv && . /opt/venv/bin/activate && pip install --upgrade pip && pip install -r requirements-prod.txt"
+]
