@@ -6,8 +6,8 @@
 builder = "NIXPACKS"
 
 [deploy]
-# Use python -m so uvicorn is resolved from the Nixpacks venv.
-startCommand = "python -m uvicorn src.main:app --host 0.0.0.0 --port $PORT"
+# Use the Nixpacks venv explicitly (system python has no uvicorn).
+startCommand = "/opt/venv/bin/python -m uvicorn src.main:app --host 0.0.0.0 --port $PORT"
 healthcheckPath = "/health"
 healthcheckTimeout = 300
 restartPolicyType = "ON_FAILURE"
