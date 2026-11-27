@@ -1,13 +1,14 @@
 # Railway deploy config for the FastAPI backend (repo root).
+# Uses Dockerfile so Python deps and start command share one image.
 # Frontend is deployed separately on Vercel from /frontend.
 # Docs: docs/deployment-plan.md
 
 [build]
-builder = "NIXPACKS"
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
 
 [deploy]
-# Use the Nixpacks venv explicitly (system python has no uvicorn).
-startCommand = "/opt/venv/bin/python -m uvicorn src.main:app --host 0.0.0.0 --port $PORT"
+startCommand = "python -m uvicorn src.main:app --host 0.0.0.0 --port $PORT"
 healthcheckPath = "/health"
 healthcheckTimeout = 300
 restartPolicyType = "ON_FAILURE"

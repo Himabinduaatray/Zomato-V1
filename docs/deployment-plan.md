@@ -159,10 +159,10 @@ Suggested:
 
 | Setting | Value |
 |---|---|
-| **Install** | Nixpacks auto: `pip install -r requirements.txt` |
-| **Start** | `uvicorn src.main:app --host 0.0.0.0 --port $PORT` (from `railway.toml`) |
+| **Install** | Docker image: `pip install -r requirements-prod.txt` |
+| **Start** | `python -m uvicorn src.main:app --host 0.0.0.0 --port $PORT` |
 
-Configured in root [`railway.toml`](../railway.toml). Python pin: `runtime.txt` / `.python-version` → `3.11`.
+Configured via root [`Dockerfile`](../Dockerfile) + [`railway.toml`](../railway.toml) (`builder = "DOCKERFILE"`).
 
 If using Option B (ingest on boot) instead of committed parquet:
 
