@@ -184,6 +184,7 @@ Net effect: the model cannot search the whole city catalog, invent venues, or re
 - [Deployment plan](docs/deployment-plan.md) (Vercel + Railway)
 - [Edge cases](docs/edge-case.md)
 - [Data dictionary](docs/data-dictionary.md)
+- [Interview questions (35 + answer keys)](docs/interview-questions.md)
 
 ---
 
